@@ -11,7 +11,13 @@ module.exports = {
 
   sitemapSize: 7000,
 
-  exclude: ["/api/*", "/admin/*"],
+  exclude: [
+    "/api/*",
+    "/admin/*",
+    "/icon.svg",
+    "/apple-icon.png",
+    "/manifest.webmanifest",
+  ],
 
   robotsTxtOptions: {
     policies: [

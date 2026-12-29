@@ -1,20 +1,11 @@
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
-import HeroSection from "@/components/home/hero-section";
-import MissionSection from "@/components/home/mission-section";
-import CommitteesSection from "@/components/home/committees-section";
-import CTASection from "@/components/home/cta-section";
+import { ReworkNotice } from '@/components/rework-notice'
+import { SiteBackdrop } from '@/components/site-backdrop'
 
-export default function HomePage() {
+export default function Page() {
   return (
-    <main className="min-h-screen bg-[#121212] text-white">
-      <Navbar />
-
-      <HeroSection />
-      <MissionSection />
-      <CommitteesSection />
-      <CTASection />
-      <Footer />
+    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-6 pt-8 pb-6 sm:px-12 sm:pt-10 sm:pb-8 lg:px-16">
+      <SiteBackdrop />
+      <ReworkNotice />
     </main>
-  );
+  )
 }

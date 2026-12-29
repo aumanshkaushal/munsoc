@@ -1,49 +1,36 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
-import localFont from "next/font/local";
-import { Inter, Archivo, Geist_Mono, Anton } from "next/font/google";
+import { Courier_Prime, Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
   subsets: ["latin"],
-  display: "swap",
-});
-
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
+  variable: "--font-geist-sans",
 });
 
 const geistMono = Geist_Mono({
+  subsets: ["latin"],
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
-const anton = Anton({
-  variable: "--font-anton",
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
-  display: "swap",
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
 });
 
-const haettenschweiler = localFont({
-  src: "../public/fonts/haettenschweiler.woff2",
-  variable: "--font-poster",
-  display: "block",
-  weight: "400",
-  style: "normal",
-  fallback: ["Impact", "Arial Narrow", "sans-serif"],
-  adjustFontFallback: false,
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-courier-prime",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://munsoc.opensourcenitj.com"),
 
   title: {
-    default: "MUNSoC NITJ | Model United Nations Society",
+    default: "MUNSoC NITJ ",
     template: "%s | MUNSoC NITJ",
   },
 
@@ -127,7 +114,7 @@ export const metadata: Metadata = {
 
     siteName: "MUNSoC NITJ",
 
-    title: "MUNSoC NITJ | Model United Nations Society",
+    title: "MUNSoC NITJ",
 
     description:
       "Empowering future diplomats, leaders, and changemakers through Model United Nations conferences, debates, negotiations, and global engagement at NIT Jalandhar.",
@@ -145,7 +132,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "MUNSoC NITJ | Model United Nations Society",
+    title: "MUNSoC NITJ",
 
     description: "Official Model United Nations Society of NIT Jalandhar.",
 
@@ -170,7 +157,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121212",
+  colorScheme: "dark",
+  themeColor: "#050505",
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MUNSoC NITJ",
+  alternateName: "Model United Nations Society NIT Jalandhar",
+  url: "https://munsoc.opensourcenitj.com",
+  logo: "https://munsoc.opensourcenitj.com/icon-512.png",
+  description: "Official Model United Nations Society of NIT Jalandhar.",
 };
 
 export default function RootLayout({
@@ -181,26 +179,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${archivo.variable} ${geistMono.variable} ${anton.variable} ${haettenschweiler.variable} bg-[#121212]`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${courierPrime.variable} bg-background`}
     >
-      <body className="font-sans antialiased">
+      <body className="antialiased">
         {children}
-        <Script
+        <script
           id="organization-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "MUNSoC NITJ",
-              alternateName: "Model United Nations Society NIT Jalandhar",
-              url: "https://munsoc.opensourcenitj.com",
-              logo: "https://munsoc.opensourcenitj.com/icon-512.png",
-              description:
-                "Official Model United Nations Society of NIT Jalandhar.",
-            }),
+            __html: JSON.stringify(organizationSchema),
           }}
         />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
