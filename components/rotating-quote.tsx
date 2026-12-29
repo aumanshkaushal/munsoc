@@ -1,41 +1,41 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { quotes } from '@/lib/quotes'
+import { useEffect, useState } from "react";
+import { quotes } from "@/lib/quotes";
 
-const ROTATE_MS = 20_000
-const FADE_MS = 1100
+const ROTATE_MS = 7_000;
+const FADE_MS = 1100;
 
 export function RotatingQuote() {
-  const [index, setIndex] = useState(0)
-  const [visible, setVisible] = useState(true)
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let swapTimer: ReturnType<typeof setTimeout> | undefined
+    let swapTimer: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
-      setVisible(false)
+      setVisible(false);
       swapTimer = setTimeout(() => {
-        setIndex((i) => (i + 1) % quotes.length)
-        setVisible(true)
-      }, FADE_MS)
-    }, ROTATE_MS)
+        setIndex((i) => (i + 1) % quotes.length);
+        setVisible(true);
+      }, FADE_MS);
+    }, ROTATE_MS);
 
     return () => {
-      clearInterval(interval)
-      if (swapTimer) clearTimeout(swapTimer)
-    }
-  }, [])
+      clearInterval(interval);
+      if (swapTimer) clearTimeout(swapTimer);
+    };
+  }, []);
 
-  const quote = quotes[index]
+  const quote = quotes[index];
 
   return (
     <figure className="reveal max-w-4xl">
       <div
         style={{ transitionDuration: `${FADE_MS}ms` }}
         className={`transition-opacity ease-in-out ${
-          visible ? 'opacity-100' : 'opacity-0'
+          visible ? "opacity-100" : "opacity-0"
         }`}
       >
         <blockquote>
@@ -54,5 +54,5 @@ export function RotatingQuote() {
         </figcaption>
       </div>
     </figure>
-  )
+  );
 }
